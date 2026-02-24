@@ -8,9 +8,15 @@ jobs:
     setup:
         runs-on: ubuntu-latest
         steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+        
             - name: Set debug
               id: set-debug-stage
               run: echo "BUILD_STAGE=debug" >> $GITHUB_OUTPUT
             
             - name: Get stage
               run: echo "The build stage is ${{ steps.set-debug-stage.outputs.BUILD_STAGE }}"
+            
+        outputs:
+            build-stage: ${{ steps.set-debug-stage.outputs.BUILD_STAGE }}
